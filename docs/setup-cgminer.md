@@ -1,203 +1,32 @@
-# cgminer / bfgminer Software Setup — SoloFury
+# Rentals and test software on SoloFury
 
-> Configure cgminer or bfgminer (CPU/GPU/ASIC software miners) to solo mine on SoloFury. This guide is for developers, testers, and educational use — not for serious mining ROI.
+## Rented hashrate (NiceHash, MiningRigRentals)
 
-## When to use software miners
+The [setup tool](https://solofury.com/start/?hw=Rental) prepares host, port, username and password, with the right difficulty for the hashrate you rent.
 
-| Use case | Recommended |
-|----------|-------------|
-| Test SoloFury stratum connectivity | ✅ cgminer (lightweight) |
-| Learn how solo mining works | ✅ cgminer or cpuminer |
-| Connect FPGA / custom hardware | ✅ cgminer (extensive driver support) |
-| Mine on CPU/GPU for actual revenue | ❌ Not profitable on SHA-256 in 2026 |
-| Rental hashpower (NiceHash, MRR) | ✅ Direct stratum URL (no miner software needed) |
+| | NiceHash | MiningRigRentals |
+|---|---|---|
+| Algorithm | SHA256AsicBoost, or Scrypt | SHA256 AsicBoost, or Scrypt |
+| Address | host and port in separate fields, without `stratum+tcp://` | full address with the port in the **Host** field |
+| Username | your address, a dot, a name | the same |
+| Password | the one the setup tool gives you, with `d=` | the same |
 
-For real solo mining, use dedicated ASIC hardware (Bitaxe, Antminer, Whatsminer).
+NiceHash refuses a pool whose difficulty is too low: keep `d=` in the password. MiningRigRentals asks for at least two pools.
 
-## cgminer basic setup
+A rental can end with no blocks. Check the odds for that hashrate and that duration first, and spend only what you can afford to lose. On small networks a large rental also pushes the difficulty up.
 
-### Install
+## cgminer, bfgminer, cpuminer
 
-```bash
-# Ubuntu/Debian
-sudo apt install cgminer
-
-# Or compile from source for latest version + ASIC driver support
-git clone https://github.com/ckolivas/cgminer.git
-cd cgminer
-./autogen.sh
-./configure --enable-bitmain-soc  # or other driver flags
-make
-sudo make install
-```
-
-### Run with command-line args
-
-Basic BCH solo mining:
+Useful to test a connection, not to find blocks.
 
 ```bash
-cgminer \
-  -o stratum+tcp://bch.solofury.com:7070 \
-  -u 1YourWalletAddressGoesHereExample0.cgminer-test \
-  -p x
+cgminer -o stratum+tcp://bch.solofury.com:7070 -u YOUR_BCH_ADDRESS.test -p x
+minerd -a sha256d -o stratum+tcp://bch.solofury.com:7070 -u YOUR_BCH_ADDRESS.test -p x
 ```
 
-With multiple pool failover:
+## For developers
 
-```bash
-cgminer \
-  -o stratum+tcp://bch.solofury.com:7070 \
-  -u 1YourWalletAddressGoesHereExample0.cgminer-test \
-  -p x \
-  -o stratum+tcp://bch.solofury.com:7071 \
-  -u 1YourWalletAddressGoesHereExample0.cgminer-test \
-  -p x \
-  -o stratum+tcp://eu-bch.solofury.com:7070 \
-  -u 1YourWalletAddressGoesHereExample0.cgminer-test \
-  -p x
-```
-
-### Run with config file
-
-Create `cgminer.conf`:
-
-```json
-{
-  "pools": [
-    {
-      "url": "stratum+tcp://bch.solofury.com:7070",
-      "user": "1YourWalletAddressGoesHereExample0.cgminer-test",
-      "pass": "x"
-    },
-    {
-      "url": "stratum+tcp://bch.solofury.com:7071",
-      "user": "1YourWalletAddressGoesHereExample0.cgminer-test",
-      "pass": "x"
-    },
-    {
-      "url": "stratum+tcp://eu-bch.solofury.com:7070",
-      "user": "1YourWalletAddressGoesHereExample0.cgminer-test",
-      "pass": "x"
-    }
-  ],
-  "api-listen": true,
-  "api-port": "4028",
-  "expiry": "120",
-  "failover-only": true,
-  "log": "5",
-  "no-pool-disable": true
-}
-```
-
-Run:
-```bash
-cgminer --config cgminer.conf
-```
-
-## Stratum URLs for all 6 coins
-
-```bash
-# BCH (Bitcoin Cash) — port 7070-7072
-stratum+tcp://bch.solofury.com:7070
-
-# BTC (Bitcoin) — port 6060-6062
-stratum+tcp://btc.solofury.com:6060
-
-# BC2 (Bitcoin II) — port 8080-8082
-stratum+tcp://bc2.solofury.com:8080
-
-# BCH2 (Bitcoin Cash II) — port 8585-8587
-stratum+tcp://bch2.solofury.com:8585
-
-# XEC (eCash) — port 9090-9092
-stratum+tcp://xec.solofury.com:9090
-```
-
-Replace prefix with region: `eu-`, `asia-`, `jp-`, `pnw-`, `uk-`, `me-`, `afr-`, `lat-`. Full list: [reference/stratum-endpoints.md](../reference/stratum-endpoints.md)
-
-## cpuminer (for testing — CPU only)
-
-cpuminer is a pure CPU SHA-256 miner. Useful for testing connection without ASIC hardware.
-
-```bash
-# Install
-sudo apt install cpuminer
-
-# Or use the multi-algo fork (more current)
-git clone https://github.com/JayDDee/cpuminer-opt.git
-cd cpuminer-opt
-./build.sh
-```
-
-Run against SoloFury:
-```bash
-minerd \
-  -a sha256d \
-  -o stratum+tcp://bch.solofury.com:7070 \
-  -u 1YourWalletAddressGoesHereExample0.cpuminer-test \
-  -p x \
-  --threads 4
-```
-
-⚠️ CPU hashrate: ~10-100 MH/s depending on CPU. **You will not find a block in your lifetime.** This is for testing/learning only.
-
-## bfgminer (forked from cgminer)
-
-Similar to cgminer with additional FPGA support:
-
-```bash
-bfgminer \
-  -o stratum+tcp://bch.solofury.com:7070 \
-  -u 1YourWalletAddressGoesHereExample0.bfgminer-test \
-  -p x \
-  -S all
-```
-
-## NiceHash rental connection
-
-If you're renting SHA-256 hashrate from NiceHash, point it directly to SoloFury:
-
-```
-Algorithm: SHA-256
-Pool URL:  stratum+tcp://bch.solofury.com:7070
-User:      <your-wallet>.nicehash-rental
-Password:  x
-```
-
-NiceHash's mining client handles the stratum connection — no miner software install needed.
-
-⚠️ **NiceHash difficulty**: NiceHash defaults to high difficulty. SoloFury auto-adjusts. After 5-10 minutes, vardiff settles.
-
-## MRR (Mining Rig Rentals) connection
-
-Same as NiceHash — MRR is a different rental marketplace using identical stratum protocol:
-
-```
-Pool Host: bch.solofury.com (or eu-bch.solofury.com, etc.)
-Port:      7070
-Worker:    <your-wallet>.mrr-rental
-Password:  x
-Algorithm: sha256
-```
-
-See SoloFury blog: [MRR Hashrate Rental for Solo Mining](https://solofury.com/blog/mrr-hashrate-rental/) for ROI math.
-
-## Stratum protocol notes (for developers)
-
-SoloFury speaks **Stratum V1** with extensions:
-- ✅ `mining.subscribe` — standard
-- ✅ `mining.authorize` — username = wallet address, password = ignored (any value works)
-- ✅ `mining.notify` — standard job notification
-- ✅ `mining.submit` — share submission
-- ✅ `mining.set_difficulty` — vardiff support
-- ✅ `mining.configure` with `version-rolling` — AsicBoost (BIP320)
-- ❌ Stratum V2 — not yet supported (planned 2027)
-
-## Where to ask for help
-
-- **cgminer official**: [github.com/ckolivas/cgminer](https://github.com/ckolivas/cgminer)
-- **r/bitcoinmining**: cgminer/bfgminer threads
-- **SoloFury Contact**: [solofury.com/contact/](https://solofury.com/contact/)
+Stratum V1 with `mining.configure` and version rolling (AsicBoost), automatic share difficulty, `d=` in the password for a fixed one. TLS on every coin, Stratum V2 on BTC, BCH and XEC. Details: [endpoints](../reference/stratum-endpoints.md).
 
 ---
 

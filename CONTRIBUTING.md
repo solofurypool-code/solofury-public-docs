@@ -2,7 +2,7 @@
 
 Thanks for your interest in improving this documentation!
 
-This is the **public documentation repository** for [SoloFury](https://solofury.com) — a multi-coin SHA-256 solo mining pool. The repo is docs-only (no production code is published here).
+This is the **public documentation repository** for [SoloFury](https://solofury.com) — a non-custodial solo mining pool for 8 coins. The repo is docs-only (no production code is published here).
 
 ## Ways to contribute
 
@@ -15,7 +15,7 @@ Open an [issue](https://github.com/solofurypool-code/solofury-public-docs/issues
 
 ### 📝 Suggest a new guide
 
-If you've successfully solo-mined on SoloFury with hardware not yet documented (e.g. Avalon Nano 3S, Goldshell, etc.), open an issue or PR.
+If you've successfully solo-mined on SoloFury with hardware not yet documented (e.g. Avalon Nano 3S, Goldshell), open an issue or PR.
 
 ### 🌍 Translate documentation
 
@@ -43,7 +43,7 @@ Open an issue first to coordinate (avoid duplicate work).
 - **Plain markdown** — no proprietary extensions. GitHub-flavored markdown only.
 - **Code blocks always specify language** — use `bash`, `json`, `yaml`, `c`, etc.
 - **Stratum URLs as code** — wrap in backticks: `bch.solofury.com:7070`
-- **Wallet examples** — use the documented test address `qqyourwalletaddressgoeshereexample0123456` (operator's own address, safe to reference)
+- **Wallet examples** — write `YOUR_BCH_ADDRESS`, never a real one
 
 ## What NOT to commit
 

@@ -1,324 +1,117 @@
-# SoloFury — Multi-Coin SHA-256 Solo Mining Pool
+# SoloFury: non-custodial solo mining pool for 8 coins
 
-> **Multi-coin SHA-256 solo mining pool · BTC/BCH/BC2/BCH2/XEC/DGB · 9 global regions · Stratum V2 on BTC & BCH · 1% fee · 99% direct-to-wallet · No KYC**
+**SoloFury is a non-custodial solo mining pool for Bitcoin, Bitcoin Cash, DigiByte, Bitcoin II, Bitcoin Cash II, eCash and Litecoin + Dogecoin.** If your miner finds a block, 99% of the miner's reward is paid to your wallet by the block itself. The other 1% is the pool fee. No registration, no balance, no withdrawal.
 
-Official public documentation for [**SoloFury**](https://solofury.com) — a non-custodial multi-coin solo mining pool with truly global stratum infrastructure across 9 regions on 5 continents.
+[Website](https://solofury.com) · [Set up your miner](https://solofury.com/start/) · [Live pool](https://solofury.com/pool/) · [Calculator](https://solofury.com/calculator/) · [API](https://solofury.com/api-docs/)
 
----
+*Updated 25 December 2026.*
 
-## What is SoloFury?
+| | |
+|---|---|
+| **Coins** | BTC, BCH, DGB, BC2, BCH2, XEC (SHA-256) · LTC + DOGE (Scrypt, merged mining) |
+| **Fee** | 1%, only on a block you find |
+| **Payment** | In the coinbase transaction of the block, straight to your address |
+| **Account, email, minimum payout** | None |
+| **Connections** | Stratum V1 and TLS on every coin · Stratum V2 on BTC, BCH and XEC |
+| **Locations** | 12: four pool servers (USA, Germany, Singapore, São Paulo) and eight access points |
+| **Nodes** | Our own full nodes on the pool servers |
+| **Online since** | January 2026 (project started in 2024) |
 
-SoloFury is a multi-coin SHA-256 solo mining pool that supports six cryptocurrencies on a single platform:
+## Blocks found
 
-- **Bitcoin (BTC)**
-- **Bitcoin Cash (BCH)**
-- **Bitcoin II (BC2)**
-- **Bitcoin Cash II (BCH2)**
-- **eCash (XEC)**
-- **DigiByte (DGB)**
+Since the pool opened in January 2026, miners connected to SoloFury have found **3,331 blocks** (count of 25 December 2026): 1,601 DigiByte, 1,012 Bitcoin Cash II, 336 eCash, 244 Bitcoin II and 138 Bitcoin Cash. **No Bitcoin, Litecoin or Dogecoin block yet.** Every block can be checked on its own blockchain: [list of blocks](https://solofury.com/block-info/pool/solofury/).
 
-Solo mining means **one miner wins the entire block reward** when a block is found — no shared rewards, no pool payout schemes. Block rewards flow directly from the blockchain to the miner's wallet via the coinbase transaction.
+Solo mining gives no guaranteed return. No block, no reward.
 
-- ✅ **1% pool fee** (verifiable on-chain in every block's coinbase)
-- ✅ **99% direct-to-wallet payout** via coinbase transaction
-- ✅ **No registration, no custody, no KYC** — your wallet address is your account
-- ✅ **9 global stratum regions** — sub-50ms latency from most populated regions worldwide
-- ✅ **Stratum V2 in production on BTC and BCH** — encrypted end-to-end, coinbase verifiable from your own miner
-- ✅ **Launched January 2026** — production-tested, transparent operator
+## Quick start
 
-### Why multi-coin matters
+1. Get an address for the coin you want to mine, with keys that only you hold.
+2. Enter this in your miner, or let the [setup tool](https://solofury.com/start/) write it for you:
 
-Most solo mining pools support a single coin (typically BTC). SoloFury is among the few production-grade solo pools that supports **6 SHA-256 cryptocurrencies natively** with dedicated stratum endpoints for each. This lets miners switch between coins by simply changing the stratum URL — same hardware, same wallet (per coin), same worker configuration. When BTC odds feel out of reach with a Bitaxe, you can switch to BC2 or XEC and find blocks in days instead of decades, without buying any new hardware.
-
----
-
-## Global Server Infrastructure
-
-SoloFury operates **9 stratum server regions** across 5 continents:
-
-| Region | Location | Country | Hostname Prefix |
-|--------|----------|---------|-----------------|
-| 🇺🇸 USA East | Atlanta, GA | United States | (default, no prefix) or `us-` |
-| 🇺🇸 USA West / Pacific Northwest | Seattle, WA | United States | `pnw-` |
-| 🇩🇪 Europe Continental | Frankfurt | Germany | `eu-` |
-| 🇬🇧 United Kingdom | London | United Kingdom | `uk-` |
-| 🇮🇱 Middle East | Tel Aviv | Israel | `me-` |
-| 🇿🇦 Africa | Johannesburg | South Africa | `afr-` |
-| 🇧🇷 LATAM | São Paulo | Brazil | `lat-` |
-| 🇸🇬 Asia Southeast | Singapore | Singapore | `asia-` |
-| 🇯🇵 Asia East | Tokyo | Japan | `jp-` |
-
-Each region provides low-latency stratum endpoints serving miners in its surrounding geography.
-
-**Total: 54 V1 stratum endpoints** (9 regions × 6 coins), plus TLS on every port and **36 Stratum V2 endpoints** on BTC and BCH (9 regions × 2 chains × 2 ports).
-
-### Geographic coverage
-
-SoloFury's deployment spans **5 continents** — North America, South America, Europe, Asia and Africa — making it one of the most geographically diverse solo mining infrastructures publicly available. Most competing solo pools operate from 1-3 regions concentrated in North America or Europe.
-
-This matters because stratum mining performance is bound by **physical network latency** — every millisecond of round-trip time contributes to stale share probability. The wider the regional footprint, the more miners can connect to a server within their continent rather than crossing oceanic backbones.
-
-Miners in Oceania are served from Singapore or Tokyo at roughly 100-200ms; there is no local region there yet.
-
-See [reference/stratum-endpoints.md](reference/stratum-endpoints.md) for the complete list.
-
----
-
-## Quick Start
-
-### 1. Choose your coin
-
-Pick any of the 6 supported SHA-256 cryptocurrencies. With Bitaxe-class hardware (~1 TH/s), lower-difficulty chains (DGB, BCH2, BC2, XEC, BCH) give realistic odds of finding a block in hours-weeks. BTC requires industrial hashrate to be statistically meaningful.
-
-### 2. Choose your nearest region
-
-Use the [Solo Start configurator](https://solofury.com/start/) — it auto-detects your location via IP geolocation and recommends the nearest stratum server instantly (no permission popup).
-
-Or manually pick from the [stratum endpoints reference](reference/stratum-endpoints.md).
-
-### 3. Configure your miner
-
-| Setting | Value |
-|---------|-------|
-| **URL** | `stratum+tcp://<region>-<coin>.solofury.com:<port>` |
-| **Username** | Your wallet address |
-| **Worker** | Any name (e.g. `bitaxe1`, `s21plus-rack3`) |
-| **Password** | `x` (or anything — not used for auth) |
-
-Example for BCH mining from Europe:
 ```
-URL:      stratum+tcp://eu-bch.solofury.com:7070
-Username: bitcoincash:qpyouraddressgoeshereexamplenotvalid12345.bitaxe1
-Password: x
+URL        stratum+tcp://bch.solofury.com:7070
+Username   YOUR_BCH_ADDRESS.worker1
+Password   x
 ```
 
-Mining BTC or BCH with V2-capable firmware? See [Stratum V2](#stratum-v2) below: BTC on ports 3333/3343, BCH on ports 7333/7343.
+3. Follow your machine live on your [miner page](https://solofury.com/miner/): paste your address, no login.
 
-See hardware-specific setup guides:
+For a location near you, put its prefix in front: `eu-bch.solofury.com`, `asia-bch.solofury.com`, `jp-bch.solofury.com`.
 
-- [Bitaxe / NerdMiner](docs/setup-bitaxe.md)
-- [NerdQAxe](docs/setup-nerdqaxe.md)
-- [Antminer S21+ / S21 Pro / S21 Hyd](docs/setup-antminer-s21.md)
-- [Antminer S19 / S19j Pro / S19 XP](docs/setup-antminer-s19.md)
-- [Whatsminer M-series](docs/setup-whatsminer.md)
-- [cgminer / bfgminer software setup](docs/setup-cgminer.md)
+## Ports, username and password
 
-### 4. Find a block
+Host: `[prefix]coin.solofury.com`, for example `btc.solofury.com` or `eu-dgb.solofury.com`.
 
-When your miner finds a valid block, the SHA-256 puzzle solution is submitted upstream. The block reward is paid directly to your wallet via the coinbase transaction — **no payout request, no minimum threshold, no intermediary balance**.
+| Coin | Plain | TLS | Username (your address) | Password |
+|---|---|---|---|---|
+| Bitcoin (BTC) | 6060, 6061, 6062 | 16060, 16061, 16062 | `bc1…`, `1…`, `3…` | `x` |
+| Bitcoin Cash (BCH) | 7070, 7071, 7072 | 17070, 17071, 17072 | CashAddr `bitcoincash:q…` or `q…` | `x` |
+| DigiByte (SHA-256) (DGB) | 5050, 5051, 5052 | 15050, 15051, 15052 | `dgb1…`, `D…`, `S…` | `x` |
+| Bitcoin II (BC2) | 8080, 8081, 8082 | 18080, 18081, 18082 | `bc1…`, `1…`, `3…` | `x` |
+| Bitcoin Cash II (BCH2) | 8585, 8586, 8587 | 18585, 18586, 18587 | `bitcoincashii:q…` or `q…`, `1…`, `3…` (**not** `bc1…`) | `x` |
+| eCash (XEC) | 9090, 9091, 9092 | 19090, 19091, 19092 | `ecash:q…` or `q…` | `x` |
+| Litecoin + Dogecoin (Scrypt) | 6070, 6071, 6072 | 16070, 16071, 16072 | Litecoin: `ltc1q…`, `L…`, `M…` | `doge=` + your Dogecoin address |
 
-The 1% pool fee is split off as a second output in the same coinbase transaction (verifiable on-chain).
+> **Litecoin + Dogecoin: set both addresses.** They are mined together by the same Scrypt miner on `ltc.solofury.com`. Without a Dogecoin address in the password, a Dogecoin block you find goes to the pool, not to you.
 
----
+Zcash (ZEC) cannot be mined on SoloFury yet.
 
-## Why solo mining?
+## Locations
 
-| | Solo Mining | Traditional Pool |
-|--|-------------|------------------|
-| **Block reward** | 99% to you (1% pool fee) | Split among hundreds of miners |
-| **Variance** | High — long dry stretches followed by full blocks | Low — small frequent payouts |
-| **Custody** | Non-custodial (direct coinbase) | Pool holds your earnings |
-| **KYC** | None (wallet is your account) | Often required |
-| **Best for** | Hobbyists, lottery seekers, decentralization advocates | Pure expected-value optimizers |
+| | Location | Prefix | Type | Best for |
+|---|---|---|---|---|
+| 🇺🇸 | Chicago, USA | none | pool server | USA, Canada (also `us-`) |
+| 🇩🇪 | Nuremberg, Germany | `eu-` | pool server | Europe, Russia, Turkey (also `me-` and `afr-` for the Middle East and Africa) |
+| 🇸🇬 | Singapore | `asia-` | pool server | Southeast Asia, India, Korea (also `kr-`) |
+| 🇧🇷 | São Paulo, Brazil | `lat-` | pool server | South America |
+| 🇺🇸 | Seattle, USA | `pnw-` | access point | US West, western Canada |
+| 🇺🇸 | Dallas, USA | `tx-` | access point | US South, Mexico |
+| 🇺🇸 | Miami, USA | `mia-` | access point | US South-East, Caribbean |
+| 🇬🇧 | London, UK | `uk-` | access point | United Kingdom, Ireland |
+| 🇯🇵 | Tokyo, Japan | `jp-` | access point | Japan |
+| 🇭🇰 | Hong Kong | `cn-` | access point | China, Taiwan (also `tw-`) |
+| 🇦🇺 | Sydney, Australia | `au-` | access point | Australia, New Zealand |
+| 🇦🇪 | Fujairah, UAE | `gulf-` | access point | UAE, Qatar, Oman, Bahrain |
 
-Solo mining isn't gambling — it's a statistically valid strategy with the **same expected value** as pool mining, just with higher variance. See [SoloFury Blog: Mining Variance & Poisson Math](https://solofury.com/blog/mining-variance-poisson-math/) for the math.
+## How long does it take to find a block?
 
----
-
-## Pool Features
-
-### Free real-time alerts
-
-SoloFury operates a free Telegram bot ([@SoloFuryAlertsBot](https://t.me/SoloFuryAlertsBot)) that provides instant notifications for:
-
-- **Block found** — get notified the moment one of your workers wins a block, with full block height + reward details
-- **Worker offline** — alert when any of your registered workers stops submitting shares for more than 5 minutes
-- **Worker reconnected** — confirmation when a previously offline worker comes back online
-
-No subscription, no premium tier, no ads. Most solo pools either don't offer this feature at all or charge for it.
-
-### Stratum V2
-
-SoloFury has served **Stratum V2** in production since 24 August 2026, across all nine regions — one of the very few solo pools to offer it at all.
-
-- **BTC: ports 3333** (standard) and **3343** (high-difficulty, S21/S23 class) · **BCH: ports 7333** (standard) and **7343** (high-difficulty), on the same hosts as V1
-- **Noise-encrypted end-to-end** — the pool's authority public key lets your miner verify cryptographically that it is really talking to SoloFury, the same trust model as an SSH host key
-- **Coinbase verification from your own hardware** — with an extended channel and coinbase decoding enabled, the miner displays the block outputs *before* hashing them, so you can confirm the 99% is addressed to your wallet rather than take our word for it
-
-V2 and V1 share the same hosts, so a mixed fleet points at one address with nothing to reconfigure.
-
-**V2 runs on BTC and BCH**, each with its own authority key:
-
-| Chain | Ports | Authority public key |
+| Coin | Bitaxe, 1.2 TH/s | Antminer S21, 200 TH/s |
 |---|---|---|
-| BTC | 3333 · 3343 | `9cLif4sCxvAz7FBP7GPvYG8Mv586ZhdgNbn3f4PsrM56gboSZEp` |
-| BCH | 7333 · 7343 | `9c5s3n4RzRrDhzMBr3iSJsUfreSLPGiHkQyyzJjYAVWK9YWaZf7` |
+| DGB | 32 days (1 in 33 per day) | 4.7 hours (99% per day) |
+| BCH2 | 33 days (1 in 33 per day) | 4.7 hours (99% per day) |
+| BC2 | 2.3 months (1 in 72 per day) | 10 hours (90% per day) |
+| XEC | 9.5 months (1 in 291 per day) | 1.7 days (44% per day) |
+| BCH | 61 years (1 in 22,300 per day) | 4.4 months (1 in 134 per day) |
+| BTC | 15,300 years (1 in 5,579,000 per day) | 92 years (1 in 33,500 per day) |
 
-BC2, BCH2, XEC and DGB remain on Stratum V1 (plain TCP or TLS) with full version-rolling support.
+| Coin | Antminer L7, 9.5 GH/s | Antminer L9, 16 GH/s |
+|---|---|---|
+| LTC | 13 months (1 in 401 per day) | 7.8 months (1 in 239 per day) |
+| DOGE | 6 months (1 in 182 per day) | 3.5 months (1 in 108 per day) |
 
-**How to connect:** on **AxeOS** and **NerdQAxe**, select Stratum V2 in the pool settings, then enter host and port only, without a URL prefix (for example host `eu-bch.solofury.com`, port `7333`). On **Braiins OS+**, put the key in the URL:
+Average time to find one block, at the network difficulty of 25 December 2026. It is an average, not a deadline: you may find a block on the first day or never. Difficulty moves every day, a lot on the small chains: check today's figure in the [solo mining calculator](https://solofury.com/calculator/).
 
-```
-stratum2+tcp://eu-btc.solofury.com:3333/9cLif4sCxvAz7FBP7GPvYG8Mv586ZhdgNbn3f4PsrM56gboSZEp
-stratum2+tcp://eu-bch.solofury.com:7333/9c5s3n4RzRrDhzMBr3iSJsUfreSLPGiHkQyyzJjYAVWK9YWaZf7
-```
+## Check a payment yourself
 
-Requires firmware with native V2 support — **Braiins OS+ 26.07+**, **AxeOS 2.14+**, or **NerdQAxe firmware 1.0.37+**. Stock Bitmain, stock WhatsMiner, VNish and LuxOS are V1-only, including the S21 and S23.
+Open any block found on SoloFury in an explorer of that chain and read its first transaction, the coinbase. It pays the miner and the pool fee. A real example, DigiByte block 24,797,916:
 
-We do **not** offer job declaration: the pool still builds the block templates. If miner-side transaction selection is what you need, Braiins Pool and DEMAND provide it.
+| Output | Amount |
+|---|---|
+| The miner | 240.00306772 DGB (99%) |
+| SoloFury | 2.42427341 DGB (1%) |
 
-See [reference/stratum-endpoints.md](reference/stratum-endpoints.md#stratum-v2) for the full configuration reference.
+[See it on DigiExplorer](https://digiexplorer.info/tx/56d05b65ec36b6c9220edd9e1db2b2cdfe1a12694c93353375de9a07eed069bc), an explorer that isn't ours. On eCash the protocol gives the miner 58% of the block, and the 1% fee applies to that share.
 
-### TLS stratum
+## Documentation
 
-All six coins and all nine regions accept **TLS-encrypted stratum** connections. TLS ports are the plain port with a `1` prefix — BCH 7070 → 17070, BTC 6060 → 16060, and so on. Plain TCP remains available on the original ports; TLS is opt-in.
+- [Stratum endpoints](reference/stratum-endpoints.md): hosts, ports, TLS and Stratum V2
+- [FAQ](reference/faq.md)
+- [API reference](reference/api-reference.md)
+- Setup: [Bitaxe](docs/setup-bitaxe.md) · [NerdQAxe and NerdOCTAxe](docs/setup-nerdqaxe.md) · [Antminer S21](docs/setup-antminer-s21.md) · [Antminer S19](docs/setup-antminer-s19.md) · [Antminer L7 and L9](docs/setup-antminer-l7-l9.md) · [Whatsminer](docs/setup-whatsminer.md) · [Rentals and test software](docs/setup-cgminer.md)
+- [Connection test script](scripts/test-stratum-connection.sh)
 
-### Mining achievements & gamification
+## Who runs it
 
-SoloFury's dashboard tracks miner milestones across multiple dimensions:
+SoloFury is run by one person, Rolando, from Europe. Contact: [solofury.com/contact](https://solofury.com/contact/) · [@SoloFuryPool on X](https://x.com/SoloFuryPool) · alerts: [@SoloFuryBot on Telegram](https://t.me/SoloFuryBot).
 
-- **First share submitted** — celebrate the start of your mining journey
-- **Best share difficulty** — the highest-difficulty share each worker has submitted so far
-- **Longest mining streak** — uptime tracking across days, weeks, months
-- **Blocks found** — historical record of every block won
-
-These per-wallet achievements add a meaningful long-term progression layer to solo mining, beyond the basic real-time statistics offered by most pools.
-
-### Rental hashpower friendly
-
-SoloFury accepts connections from major hashrate rental marketplaces including [NiceHash](https://nicehash.com) and [Mining Rig Rentals (MRR)](https://miningrigrentals.com). This makes it possible to spike effective hashrate temporarily during favorable network conditions (e.g., difficulty drops on smaller chains) without permanent hardware investment.
-
-See the [SoloFury blog](https://solofury.com/blog/) for hashrate-rental strategy and ROI math.
-
-## Documentation Index
-
-### Setup Guides ([docs/](docs/))
-
-- [Bitaxe Solo Mining Setup](docs/setup-bitaxe.md) — Bitaxe Gamma 1.2 TH, Ultra 500 GH
-- [NerdQAxe Setup](docs/setup-nerdqaxe.md) — NerdQAxe 2.4 TH, NerdOCTAxe
-- [Antminer S21+ Setup](docs/setup-antminer-s21.md) — S21+, S21 Pro, S21 Hyd
-- [Antminer S19 Setup](docs/setup-antminer-s19.md) — S19, S19j Pro, S19 XP
-- [Whatsminer Setup](docs/setup-whatsminer.md) — M30S++, M50/M53, M60/M63
-- [cgminer / bfgminer Software Setup](docs/setup-cgminer.md) — CPU/GPU/ASIC software
-
-### Reference ([reference/](reference/))
-
-- [Complete Stratum Endpoints List](reference/stratum-endpoints.md) — V1, TLS and Stratum V2 endpoints for all 9 regions
-- [API Reference](reference/api-reference.md) — `/api/pool`, `/api-<coin>/client/:addr`, network endpoints
-- [Technical FAQ](reference/faq.md) — Common questions, troubleshooting, edge cases
-
-### Scripts ([scripts/](scripts/))
-
-- [test-stratum-connection.sh](scripts/test-stratum-connection.sh) — Test stratum connectivity to any region/coin
-
----
-
-## Verifiable on-chain transparency
-
-Unlike custodial mining pools where payouts depend on trust in the operator, SoloFury's payout mechanism is **directly verifiable on the blockchain**.
-
-Every block mined by SoloFury pays the reward inside the coinbase transaction itself:
-
-- **Solver output** — the miner's wallet (99% of block reward)
-- **Pool fee output** — SoloFury's fee wallet (1% of block reward)
-
-Chains with SegWit also carry the standard zero-value witness-commitment output, and on eCash (XEC) the outputs required by consensus are added as the protocol specifies.
-
-You can audit any SoloFury-mined block on any block explorer to confirm the fee split. There is:
-
-- **No off-chain accounting** — no internal ledger that could be manipulated
-- **No minimum payout threshold** — your reward arrives the moment the block confirms
-- **No pool wallet holding miner funds** — coins flow directly from coinbase → your wallet
-- **No payout request needed** — payment is automatic via blockchain protocol
-
-This is the same trust model as solo mining without a pool — except SoloFury provides the stratum infrastructure, block construction, and network connectivity so you don't have to run your own full node.
-
-With **Stratum V2** you can go one step further and verify the split *before* you spend any hashrate on the block: an extended channel with coinbase decoding shows the outputs on the miner itself.
-
-## Open Source Components
-
-SoloFury's stratum infrastructure builds on the excellent CKPool codebase:
-
-- **BCH pool** uses [skaisser/ckpool](https://github.com/skaisser/ckpool) (CkPool fork focused on Bitcoin Cash — multi-coin support and CashAddr parser fixes by [Shirleyson Kaisser](https://github.com/skaisser))
-- **BTC/BC2/BCH2 pools** use the same [skaisser/ckpool](https://github.com/skaisser/ckpool) fork with shared binary
-- **XEC pool** uses [Bitcoin-ABC/ecash-ckpool-solo](https://github.com/Bitcoin-ABC/ecash-ckpool-solo) with patched fee routing
-- **Stratum V2 (BTC)** uses [blitzpool](https://blitzpool.yourdevice.ch/) by warioishere; **Stratum V2 (BCH) is SoloFury's own implementation**, built on the Stratum V2 Reference Implementation (SRI) codecs — the same developer wrote the V2 clients in ESP-Miner (Bitaxe) and the NerdQAxe firmware, which is why those clients work smoothly against it
-
-We do not publish operator-specific config files (RPC credentials, wallet keys), but document deployment patterns and operational lessons learned in production at scale.
-
-### Production hardening
-
-SoloFury's deployment includes several technical refinements developed in production:
-
-- **CashAddr parser fix** for Bitcoin Cash — handles edge cases that cause silent reward misdirection in stock CKPool when miners use bare CashAddr without the `bitcoincash:` prefix
-- **Multi-coin coinbase generation** — single binary supports BTC, BCH, BC2, and BCH2 with consistent signature handling and proper segwit witness commitment per chain
-- **eCash fee routing patch** — custom donation address routing for XEC, compliant with Bitcoin ABC's 58/42 split (solver/minerfund + staking)
-- **Variable difficulty (vardiff)** — automatic share difficulty adjustment based on connected miner hashrate, eliminating the need for manual config per worker
-- **AsicBoost / BIP320 version-rolling** — stratum extension support for ~13% effective hashrate gain on modern ASICs
-- **Multiprocess Bitcoin Core for Stratum V2** — the V2 stack requires the `bitcoin-node` multiprocess binary to expose the IPC mining interface; the monolithic `bitcoind` silently ignores `ipcbind` and logs only an unknown-config warning
-
-These modifications are derived from publicly available upstream forks; operator-specific configuration (wallet addresses, RPC endpoints, regional deployment topology) is kept private for security.
-
----
-
-## Performance Notes
-
-### TCP optimization (applied across all 9 regions)
-
-- **BBR congestion control** + **fq qdisc** (Linux 4.9+ kernel)
-- **Aggressive TCP keepalive**: 60s (default 7200s) — reduces stratum reconnect latency
-- **Large TCP buffer sizes** for long-RTT cross-region connections
-- **NIC offload disabled** (`gro off`, `lro off`) — reduces stratum jitter on virtualized NICs
-
-These optimizations bring stratum RTT jitter (`mdev`) down to ~0.05ms — meaningfully reducing stale share probability.
-
-### Latency from typical regions
-
-| Miner location | Nearest SoloFury region | Approximate RTT |
-|----------------|-------------------------|-----------------|
-| New York, USA | Atlanta | < 30ms |
-| London, UK | London | < 30ms |
-| Berlin, Germany | Frankfurt | < 30ms |
-| Singapore, SG | Singapore | < 30ms |
-| Tokyo, JP | Tokyo | < 30ms |
-| Seoul, KR | Tokyo | ~ 30ms |
-| Hong Kong, HK | Tokyo | ~ 60ms |
-| Tel Aviv, IL | Tel Aviv | < 30ms |
-| São Paulo, BR | São Paulo | < 30ms |
-| Sydney, AU | Singapore | ~ 100ms |
-
-### Stratum V2 and MTU
-
-V2 handshake messages are larger than V1's and can fragment on network paths with PPPoE, double NAT or a VPN where path MTU discovery is broken. If a V2 session drops repeatedly or never completes its handshake, **lower the miner's network MTU to 1400** — this is by far the most common cause.
-
----
-
-## Trust Signals
-
-- ✅ **1% fee verifiable on-chain** — every SoloFury block pays 99% to the solver and 1% to the pool directly in the coinbase. Block [948592](https://blockchair.com/bitcoin-cash/block/948592) is one such example.
-- ✅ **No custody** — block rewards go directly to your wallet via coinbase, never touching pool wallets
-- ✅ **Transparent operator** — Roland, individual operator based in Rome, Italy. About: [solofury.com/about](https://solofury.com/about/) · Legal notice: [solofury.com/legal](https://solofury.com/legal/) · Direct contact via [solofury.com/contact](https://solofury.com/contact/)
-- ✅ **MiningPoolStats listing** with full block history
-- ✅ **Wikidata entity** [Q140569039](https://www.wikidata.org/wiki/Q140569039) — verifiable knowledge-graph identity
-- ✅ **Open source upstream** — all stratum code derived from publicly available [skaisser/ckpool](https://github.com/skaisser/ckpool) fork and [blitzpool](https://blitzpool.yourdevice.ch/) for Stratum V2
-- ✅ **Free Telegram notifications** for block-found and worker-offline alerts
-
----
-
-## Resources
-
-- 🌐 **Website**: [solofury.com](https://solofury.com)
-- 📊 **Pool Dashboard**: [solofury.com/pool/](https://solofury.com/pool/)
-- ⚙️ **Solo Start Configurator**: [solofury.com/start/](https://solofury.com/start/)
-- ⚡ **Stratum V2 setup guide**: [solofury.com/guides/stratum-v2-connect/](https://solofury.com/guides/stratum-v2-connect/)
-- 📚 **Blog & Guides**: [solofury.com/blog/](https://solofury.com/blog/) · [solofury.com/guides/](https://solofury.com/guides/)
-- 🐦 **Twitter**: [@SoloFuryPool](https://x.com/SoloFuryPool)
-- 💬 **Contact**: [solofury.com/contact/](https://solofury.com/contact/)
-- 🤖 **AI index (llms.txt)**: [solofury.com/llms.txt](https://solofury.com/llms.txt)
-- 🧠 **Wikidata entity**: [Q140569039](https://www.wikidata.org/wiki/Q140569039)
-
----
-
-## License
-
-This documentation is released under the [MIT License](LICENSE). You are free to use, modify, redistribute, and build upon it.
+Licence of this documentation: [MIT](LICENSE).

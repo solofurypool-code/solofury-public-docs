@@ -2,18 +2,18 @@
 # test-stratum-connection.sh
 #
 # Test SoloFury stratum endpoint connectivity, latency, and response.
-# Tries all 9 regions × 6 coins = 54 endpoints (or filter by region/coin).
+# Tries all 12 locations x 7 hosts = 84 endpoints (or filter by region/coin).
 #
 # Usage:
-#   ./test-stratum-connection.sh                    # test all 45 endpoints
-#   ./test-stratum-connection.sh --coin bch         # only BCH (9 regions)
-#   ./test-stratum-connection.sh --region eu        # only Frankfurt (6 coins)
-#   ./test-stratum-connection.sh --coin bch --region eu  # single endpoint
+#   ./test-stratum-connection.sh                    # test all endpoints
+#   ./test-stratum-connection.sh --coin bch         # only BCH (12 locations)
+#   ./test-stratum-connection.sh --region eu        # only Germany (7 hosts)
+#   ./test-stratum-connection.sh --coin ltc --region eu  # single endpoint (LTC + DOGE)
 #
 # Output: timing + connection status for each endpoint.
 # Exit code: 0 if all tested endpoints work, 1 if any failed.
 #
-# Requires: bash 4+, netcat (nc), curl, jq (optional for JSON output)
+# Requires: bash 4+ and timeout
 #
 # SoloFury — https://solofury.com
 # License: MIT
@@ -30,30 +30,37 @@ declare -A COIN_PORTS=(
   [bch2]=8585
   [xec]=9090
   [dgb]=5050
+  [ltc]=6070
 )
 
 declare -A REGION_PREFIXES=(
-  [us]=""            # Atlanta (default, no prefix)
-  [pnw]="pnw-"       # Seattle
-  [eu]="eu-"         # Frankfurt
-  [uk]="uk-"         # London
-  [me]="me-"         # Tel Aviv
-  [afr]="afr-"       # Johannesburg
-  [lat]="lat-"       # São Paulo
-  [asia]="asia-"     # Singapore
-  [jp]="jp-"         # Tokyo
+  [us]=""
+  [eu]="eu-"
+  [asia]="asia-"
+  [lat]="lat-"
+  [pnw]="pnw-"
+  [tx]="tx-"
+  [mia]="mia-"
+  [uk]="uk-"
+  [jp]="jp-"
+  [cn]="cn-"
+  [au]="au-"
+  [gulf]="gulf-"
 )
 
 declare -A REGION_NAMES=(
-  [us]="Atlanta (USA East)"
-  [pnw]="Seattle (USA West)"
-  [eu]="Frankfurt (Europe)"
-  [uk]="London (UK)"
-  [me]="Tel Aviv (Middle East)"
-  [afr]="Johannesburg (Africa)"
-  [lat]="São Paulo (LATAM)"
-  [asia]="Singapore (Asia SE)"
-  [jp]="Tokyo (Asia East)"
+  [us]="Chicago, USA"
+  [eu]="Nuremberg, Germany"
+  [asia]="Singapore"
+  [lat]="São Paulo, Brazil"
+  [pnw]="Seattle, USA"
+  [tx]="Dallas, USA"
+  [mia]="Miami, USA"
+  [uk]="London, UK"
+  [jp]="Tokyo, Japan"
+  [cn]="Hong Kong"
+  [au]="Sydney, Australia"
+  [gulf]="Fujairah, UAE"
 )
 
 # Parse arguments
@@ -130,7 +137,7 @@ failed=0
 coins_to_test=("${!COIN_PORTS[@]}")
 [[ -n "$FILTER_COIN" ]] && coins_to_test=("$FILTER_COIN")
 
-regions_to_test=("us" "pnw" "eu" "uk" "me" "afr" "lat" "asia" "jp")
+regions_to_test=("us" "eu" "asia" "lat" "pnw" "tx" "mia" "uk" "jp" "cn" "au" "gulf")
 [[ -n "$FILTER_REGION" ]] && regions_to_test=("$FILTER_REGION")
 
 # Run tests grouped by coin
