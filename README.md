@@ -4,7 +4,7 @@
 
 [Website](https://solofury.com) · [Set up your miner](https://solofury.com/start/) · [Live pool](https://solofury.com/pool/) · [Calculator](https://solofury.com/calculator/) · [API](https://solofury.com/api-docs/)
 
-*Updated 25 December 2026.*
+*Updated 27 December 2026.*
 
 | | |
 |---|---|
@@ -19,7 +19,7 @@
 
 ## Blocks found
 
-Since the pool opened in January 2026, miners connected to SoloFury have found **3,331 blocks** (count of 25 December 2026): 1,601 DigiByte, 1,012 Bitcoin Cash II, 336 eCash, 244 Bitcoin II and 138 Bitcoin Cash. **No Bitcoin, Litecoin or Dogecoin block yet.** Every block can be checked on its own blockchain: [list of blocks](https://solofury.com/block-info/pool/solofury/).
+**3,400 blocks** are in the public list of blocks found on SoloFury (count of 27 December 2026): 1,624 DigiByte, 1,015 Bitcoin Cash II, 364 eCash, 258 Bitcoin II and 139 Bitcoin Cash. **No Bitcoin, Litecoin or Dogecoin block yet.** The list contains the blocks that stayed on the chain and paid the miner's address, each with what the miner and the pool received: [list of blocks](https://solofury.com/blocks/), also as [CSV](https://solofury.com/blocks/solofury-blocks.csv) and [JSON](https://solofury.com/blocks/solofury-blocks.json).
 
 Solo mining gives no guaranteed return. No block, no reward.
 
