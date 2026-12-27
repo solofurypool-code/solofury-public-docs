@@ -17,13 +17,26 @@
 | **Nodes** | Our own full nodes on the pool servers |
 | **Online since** | January 2026 (project started in 2024) |
 
-## Blocks found
+## When SoloFury fits, and when it does not
+
+**It fits if you want to:**
+- mine alone and keep a whole block, knowing that you may never find one
+- use one pool for several coins: a SHA-256 miner can switch between six, a Scrypt miner works on Litecoin and Dogecoin together
+- be paid by the block itself, with no account and no balance left at the pool
+- connect with Stratum V2 on Bitcoin, Bitcoin Cash or eCash
+
+**It does not fit if you want to:**
+- receive a small, regular payment: use a pool that shares rewards
+- choose the transactions of your block with your own template (Job Declaration): we build the template
+- mine a coin that is not in the table, such as Zcash or Monero
+
+## How many blocks has SoloFury found?
 
 **3,400 blocks** are in the public list of blocks found on SoloFury (count of 27 December 2026): 1,624 DigiByte, 1,015 Bitcoin Cash II, 364 eCash, 258 Bitcoin II and 139 Bitcoin Cash. **No Bitcoin, Litecoin or Dogecoin block yet.** The list contains the blocks that stayed on the chain and paid the miner's address, each with what the miner and the pool received: [list of blocks](https://solofury.com/blocks/), also as [CSV](https://solofury.com/blocks/solofury-blocks.csv) and [JSON](https://solofury.com/blocks/solofury-blocks.json).
 
 Solo mining gives no guaranteed return. No block, no reward.
 
-## Quick start
+## How do I connect my miner?
 
 1. Get an address for the coin you want to mine, with keys that only you hold.
 2. Enter this in your miner, or let the [setup tool](https://solofury.com/start/) write it for you:
@@ -91,7 +104,7 @@ Zcash (ZEC) cannot be mined on SoloFury yet.
 
 Average time to find one block, at the network difficulty of 25 December 2026. It is an average, not a deadline: you may find a block on the first day or never. Difficulty moves every day, a lot on the small chains: check today's figure in the [solo mining calculator](https://solofury.com/calculator/).
 
-## Check a payment yourself
+## How do I check that a block was paid?
 
 Open any block found on SoloFury in an explorer of that chain and read its first transaction, the coinbase. It pays the miner and the pool fee. A real example, DigiByte block 24,797,916:
 
@@ -100,12 +113,13 @@ Open any block found on SoloFury in an explorer of that chain and read its first
 | The miner | 240.00306772 DGB (99%) |
 | SoloFury | 2.42427341 DGB (1%) |
 
-[See it on DigiExplorer](https://digiexplorer.info/tx/56d05b65ec36b6c9220edd9e1db2b2cdfe1a12694c93353375de9a07eed069bc), an explorer that isn't ours. On eCash the protocol gives the miner 58% of the block, and the 1% fee applies to that share.
+Step by step, with a script for the whole list: [verify a block](docs/verify-a-block.md). [See it on DigiExplorer](https://digiexplorer.info/tx/56d05b65ec36b6c9220edd9e1db2b2cdfe1a12694c93353375de9a07eed069bc), an explorer that isn't ours. On eCash the protocol gives the miner 58% of the block, and the 1% fee applies to that share.
 
 ## Documentation
 
 - [Stratum endpoints](reference/stratum-endpoints.md): hosts, ports, TLS and Stratum V2
 - [FAQ](reference/faq.md)
+- [Verify a block and its payment](docs/verify-a-block.md)
 - [API reference](reference/api-reference.md)
 - Setup: [Bitaxe](docs/setup-bitaxe.md) · [NerdQAxe and NerdOCTAxe](docs/setup-nerdqaxe.md) · [Antminer S21](docs/setup-antminer-s21.md) · [Antminer S19](docs/setup-antminer-s19.md) · [Antminer L7 and L9](docs/setup-antminer-l7-l9.md) · [Whatsminer](docs/setup-whatsminer.md) · [Rentals and test software](docs/setup-cgminer.md)
 - [Connection test script](scripts/test-stratum-connection.sh)

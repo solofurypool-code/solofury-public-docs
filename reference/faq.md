@@ -26,6 +26,9 @@ Not yet. Zcash uses Equihash, which needs its own machines.
 ### Has SoloFury found any blocks?
 **3,400 blocks** are in the public list of blocks found on SoloFury (count of 27 December 2026): 1,624 DigiByte, 1,015 Bitcoin Cash II, 364 eCash, 258 Bitcoin II and 139 Bitcoin Cash. **No Bitcoin, Litecoin or Dogecoin block yet.** The list contains the blocks that stayed on the chain and paid the miner's address, each with what the miner and the pool received: [list of blocks](https://solofury.com/blocks/), also as [CSV](https://solofury.com/blocks/solofury-blocks.csv) and [JSON](https://solofury.com/blocks/solofury-blocks.json).
 
+### How can I check that a miner was really paid?
+Open the block in an explorer of that chain and read its first transaction: it pays the miner's address and the 1% fee. Step by step, with real examples: [verify a block](../docs/verify-a-block.md).
+
 ### Which address format do I use?
 | Coin | Accepted |
 |---|---|
